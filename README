@@ -1,0 +1,27 @@
+# Continuous Cross-Platform Data Collection System: 
+- Kiran Modupalli 
+
+## Configured boards/subreddits:
+- **4chan** : `/v/` and `/sp/`
+- **Reddit** : `r/videogames` and `r/football`
+
+Values in .env override those in config.py. If a value is missing from .env, config.py will be used
+
+## Starting the crawlers and running in background-
+```bash
+source .venv/bin/activate
+tmux new -s smdp
+python3 main.py
+    Each crawler can also be run independently, using "python3 main_chan.py" or "python3 main_reddit.py"
+# Press Ctrl+b then d to detach
+# Reattach later with:
+tmux attach -t smdp
+```
+
+## Key Files-
+- **main.py** - combined crawlers(main_chan + main_reddit)
+- **chan_client.py**, **chan_crawler.py** - 4chan client + crawler
+- **reddit_client.py**, **reddit_crawler.py** - reddit client + crawler
+- **storage.py** - PostgreSQL code
+- **logger_setup.py**- shared logger setup
+- **config.py**, **.env** - crawler configuration values
